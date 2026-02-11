@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>채연이 두쫀쿠</title>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a2332;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Gasoek One', sans-serif;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .title {
+    color: #F5D060;
+    font-size: clamp(28px, 6vw, 48px);
+    margin-bottom: 48px;
+    text-shadow: 0 4px 20px rgba(245,208,96,0.3);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: titleIn 1s ease-out 0.3s forwards;
+  }
+  @keyframes titleIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cookie-wrap {
+    position: relative;
+    width: 280px;
+    height: 260px;
+    opacity: 0;
+    animation: cookieIn 0.8s ease-out 0.6s forwards;
+  }
+  @keyframes cookieIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* 금색 트레이 */
+  .tray {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 28px;
+    background: linear-gradient(180deg, #F5C518, #D4A017, #B8860B);
+    border-radius: 4px 4px 8px 8px;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .tray::before {
+    content: '';
+    position: absolute;
+    top: 2px; left: 8px; right: 8px; height: 6px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent);
+    border-radius: 2px;
+  }
+
+  /* 쿠키 본체 */
+  .cookie-body {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 130px;
+    border-radius: 50% 50% 8px 8px;
+    background: radial-gradient(ellipse at 40% 40%, #A0754A, #7B5B3A, #5D4037);
+    z-index: 3;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  /* 피스타치오 토핑 - 초기엔 숨김 */
+  .pistachio-layer {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 130px;
+    border-radius: 50% 50% 8px 8px;
+    background: radial-gradient(ellipse at 40% 40%, #A8C256, #7CB342, #558B2F);
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.3s;
+    overflow: hidden;
+  }
+  .pistachio-layer.show { opacity: 1; }
+
+  /* 피스타치오 카다이프 실 */
+  .pistachio-layer::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    background:
+      repeating-linear-gradient(30deg, transparent, transparent 3px, rgba(85,139,47,0.6) 3px, rgba(85,139,47,0.6) 4px),
+      repeating-linear-gradient(150deg, transparent, transparent 5px, rgba(104,159,56,0.4) 5px, rgba(104,159,56,0.4) 6px),
+      repeating-linear-gradient(-30deg, transparent, transparent 4px, rgba(51,105,30,0.5) 4px, rgba(51,105,30,0.5) 5px);
+    border-radius: inherit;
+  }
+
+  /* 투명 뚜껑 */
+  .lid {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 150px;
+    z-index: 10;
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center bottom;
+    cursor: pointer;
+  }
+  .lid.open {
+    transform: translateX(-50%) translateY(-120px) rotate(-8deg);
+    opacity: 0.6;
+  }
+  .lid-shape {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg,
+      rgba(200,200,210,0.25) 0%,
+      rgba(180,180,195,0.18) 30%,
+      rgba(160,160,175,0.12) 70%,
+      rgba(140,140,155,0.08) 100%
+    );
+    border-radius: 12px 12px 4px 4px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    clip-path: polygon(8% 100%, 0% 0%, 100% 0%, 92% 100%);
+    box-shadow:
+      inset 0 0 30px rgba(255,255,255,0.08),
+      0 2px 8px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  /* 뚜껑 반사광 */
+  .lid-shape::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 20px;
+    width: 60%; height: 40%;
+    background: linear-gradient(160deg, rgba(255,255,255,0.15), transparent);
+    border-radius: 50%;
+  }
+  .lid-shape::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 25px;
+    width: 2px; height: 70%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent);
+  }
+
+  .hint {
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    margin-top: 32px;
+    animation: hintBlink 2s ease-in-out infinite;
+    font-family: sans-serif;
+    font-weight: 400;
+    opacity: 0;
+    animation: hintIn 0.6s ease-out 1.2s forwards, hintBlink 2s ease-in-out 1.8s infinite;
+  }
+  @keyframes hintIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes hintBlink {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.2; }
+  }
+  .hint.hidden { display: none; }
+
+  /* 모바일 반응형 */
+  @media (max-width: 360px) {
+    .cookie-wrap { transform: scale(0.85); }
+    .title { margin-bottom: 32px; }
+  }
+  @media (max-height: 600px) {
+    .title { margin-bottom: 24px; font-size: 24px; }
+    .cookie-wrap { transform: scale(0.8); }
+    .hint { margin-top: 16px; }
+  }
+
+  /* 반짝이 효과 */
+  .sparkle {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #F5D060;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+  }
+  .sparkle.pop {
+    animation: sparklePop 0.8s ease-out forwards;
+  }
+  @keyframes sparklePop {
+    0% { opacity: 1; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1.5); }
+    100% { opacity: 0; transform: scale(0) translateY(-40px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="title">채연이 두쫀쿠</div>
+
+<div class="cookie-wrap" id="cookieWrap">
+  <!-- 금색 트레이 -->
+  <div class="tray"></div>
+
+  <!-- 쿠키 (기본 갈색) -->
+  <div class="cookie-body"></div>
+
+  <!-- 피스타치오 토핑 (열리면 나타남) -->
+  <div class="pistachio-layer" id="pistachio"></div>
+
+  <!-- 투명 뚜껑 -->
+  <div class="lid" id="lid">
+    <div class="lid-shape"></div>
+  </div>
+</div>
+
+<div class="hint" id="hint">쿠키를 클릭해서 열어보세요!</div>
+
+<script>
+  const lid = document.getElementById('lid');
+  const pistachio = document.getElementById('pistachio');
+  const hint = document.getElementById('hint');
+  const cookieWrap = document.getElementById('cookieWrap');
+  let isOpen = false;
+
+  function createSparkles() {
+    const rect = cookieWrap.getBoundingClientRect();
+    for (let i = 0; i < 12; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = (rect.left + 40 + Math.random() * 200) + 'px';
+      s.style.top = (rect.top + 20 + Math.random() * 100) + 'px';
+      s.style.width = s.style.height = (4 + Math.random() * 6) + 'px';
+      s.style.background = ['#F5D060', '#7CB342', '#FFF8E1', '#A8C256'][Math.floor(Math.random() * 4)];
+      s.style.animationDelay = (Math.random() * 0.4) + 's';
+      document.body.appendChild(s);
+      requestAnimationFrame(() => s.classList.add('pop'));
+      setTimeout(() => s.remove(), 1200);
+    }
+  }
+
+  cookieWrap.addEventListener('click', () => {
+    isOpen = !isOpen;
+    if (isOpen) {
+      lid.classList.add('open');
+      pistachio.classList.add('show');
+      hint.classList.add('hidden');
+      setTimeout(createSparkles, 300);
+    } else {
+      lid.classList.remove('open');
+      pistachio.classList.remove('show');
+    }
+  });
+</script>
+</body>
+</html>
